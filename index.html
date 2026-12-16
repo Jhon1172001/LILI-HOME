@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Navidad | LILI HOME</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --ink: #231916;
+      --muted: #6b5b53;
+      --accent: #8f2428;
+      --accent-dark: #6c181b;
+      --gold: #c59b43;
+      --border: #eadfd3;
+      --badge-bg: #f6ece6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Encabezado estilo enlace de Instagram */
+    header {
+      background: linear-gradient(160deg, #5e1518 0%, #8f2428 65%, #a83236 100%);
+      color: #fff;
+      padding: 32px 16px 28px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .brand-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      max-width: 540px;
+      margin: 0 auto 18px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    /* Controles de búsqueda y categorías */
+    .controls {
+      margin: 20px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Grid de productos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(35, 25, 22, 0.04);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      background: #f5ece3;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-thumb {
+      background: linear-gradient(135deg, #f8efe6 0%, #efe0d1 100%);
+      padding: 18px 14px;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-tag {
+      align-self: flex-start;
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--badge-bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .thumb-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .order-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      display: block;
+    }
+
+    .order-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Banner de pedidos personalizados */
+    .custom-banner {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .custom-banner h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .custom-banner p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 28px;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand-pill">Hecho a Mano • 100% Artesanal</div>
+      <h1>Catálogo Navidad · LILI HOME</h1>
+      <p>Velas aromáticas de soya, recipientes de yeso cerámico, packs de regalo y detalles especiales para esta Navidad.</p>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="https://wa.me/+56977417348?text=Hola%20LILI%20HOME%2C%20quiero%20hacer%20un%20pedido%20del%20cat%C3%A1logo%20de%20Navidad" target="_blank" rel="noopener">
+          Pedir por WhatsApp
+        </a>
+        <a class="btn btn-outline" href="https://instagram.com/lilihome.cl" target="_blank" rel="noopener">
+          @LiliHome
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Filtros del catálogo">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Buscar vela, set, pack, manta, yeso..."
+        autocomplete="off"
+      />
+      <div class="filters" id="categoryFilters">
+        <button class="filter-btn active" data-category="all">Todos</button>
+        <button class="filter-btn" data-category="velas">Velas y Sets</button>
+        <button class="filter-btn" data-category="yeso">Yeso Cerámico</button>
+        <button class="filter-btn" data-category="packs">Packs de Regalo</button>
+        <button class="filter-btn" data-category="hogar">Textiles y Hogar</button>
+      </div>
+    </section>
+
+    <section class="grid" id="catalogGrid"></section>
+
+    <section class="custom-banner">
+      <h2>Pedidos Personalizados y Eventos</h2>
+      <p>
+        Se hacen todo tipo de velas aromáticas de soya en recipiente de yeso cerámico, en todo tipo de color y personalizadas para matrimonio, baby shower, bautizos, eventos y regalos.
+      </p>
+      <a
+        class="btn btn-primary"
+        style="background: var(--accent); color: #fff;"
+        href="https://wa.me/+56977417348?text=Hola%20LILI%20HOME%2C%20me%20interesa%20cotizar%20un%20pedido%20personalizado"
+        target="_blank"
+        rel="noopener"
+      >
+        Cotizar pedido personalizado
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    LILI HOME · Catálogo Navideño · Hecho a Mano
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "+56977417348"; // Ejemplo: 56912345678
+
+    const products = [
+      {
+        id: 2,
+        page: "Velas y Sets",
+        img: "img/1s.png",
+        name: "Vela Navideña 160g",
+        price: "$8.000",
+        category: "velas",
+        desc: "Hecho a mano · Edición navideña"
+      },
+      {
+        id: 3,
+        page: "Velas y Sets",
+        img: "img/2A.jpeg",
+        name: "Vela de Soya 150g",
+        price: "$7.000",
+        category: "velas",
+        desc: "Hecho a mano · Cera de soya"
+      },
+      {
+        id: 4,
+        page: "Velas y Sets",
+        img: "img/4A.jpeg",
+        name: "Vela con Tapa",
+        price: "$3.000",
+        category: "velas",
+        desc: "Hecho a mano"
+      },
+      {
+        id: 5,
+        page: "Velas y Sets",
+        img: "img/5A.jpeg",
+        name: "Vela Flor",
+        price: "$3.000",
+        category: "velas",
+        desc: "Hecho a mano"
+      },
+      {
+        id: 6,
+        page: "Velas y Sets",
+        img: "img/6A.jpeg",
+        name: "Set de 5 Velas de Deseos",
+        price: "$4.000",
+        category: "velas",
+        desc: "Dinero, Bendición, Amor, Vivir y Creer · Hecho a mano"
+      },
+      {
+        id: 7,
+        page: "Velas y Sets",
+        img: "img/7A.jpeg",
+        name: "Virgencita de Soya",
+        price: "$1.000",
+        category: "velas",
+        desc: "Hecho a mano"
+      },
+      {
+        id: 8,
+        page: "Velas y Sets",
+        img: "img/8A.jpeg",
+        name: "Vela Muñeco de Nieve",
+        price: "$8.000",
+        category: "velas",
+        desc: "Hecho a mano · Merry Christmas"
+      },
+      {
+        id: 9,
+        page: "Velas y Sets",
+        img: "img/10A.jpeg",
+        name: "Pino Navideño",
+        price: "$5.000",
+        category: "velas",
+        desc: "Hecho a mano · Christmas"
+      },
+      {
+        id: 10,
+        page: "Velas y Sets",
+        img: "img/9A.jpeg",
+        name: "Virgencita con Corazón",
+        price: "$1.000",
+        category: "velas",
+        desc: "Hecho a mano"
+      },
+      {
+        id: 11,
+        page: "Velas y Sets",
+        img: "img/11A.jpeg",
+        name: "Pino Navideño Verde",
+        price: "$2.500",
+        category: "velas",
+        desc: "Hecho a mano"
+      },
+      {
+        id: 12,
+        page: "Velas y Sets",
+        img: "img/gh.jpeg",
+        name: "Diseño Navideño (El par)",
+        price: "$5.000",
+        category: "velas",
+        desc: "Presentación el par · LILI HOME"
+      },
+      {
+        id: 13,
+        page: "Velas y Sets",
+        img: "img/AA.PNG",
+        name: "Nacimiento",
+        price: "$5.000",
+        category: "velas",
+        desc: "Hecho a mano"
+      },
+      {
+        id: 14,
+        page: "Velas y Sets",
+        img: "img/19A.jpeg",
+        name: "Diseño Navideño (El par)",
+        price: "$5.000",
+        category: "velas",
+        desc: "Presentación el par · LILI HOME"
+      },
+      {
+        id: 15,
+        page: "Yeso Cerámico",
+        img: "img/13A.jpeg",
+        name: "Set Navideño en Bandeja",
+        price: "$12.000",
+        category: "yeso",
+        desc: "Recipiente de yeso cerámico · Hecho a mano"
+      },
+      {
+        id: 16,
+        page: "Yeso Cerámico",
+        img: "img/14A.jpeg",
+        name: "Set Bandeja Feliz Navidad",
+        price: "$13.000",
+        category: "yeso",
+        desc: "Recipiente de yeso cerámico · Hecho a mano"
+      },
+      {
+        id: 17,
+        page: "Yeso Cerámico",
+        img: "img/3A.jpeg",
+        name: "Vela de Soya en Yeso Cerámico",
+        price: "$3.500",
+        category: "yeso",
+        desc: "Recipiente de yeso cerámico · Hecho a mano"
+      },
+      {
+        id: 18,
+        page: "Yeso Cerámico",
+        img: "img/17A.jpeg",
+        name: "Recipiente de Yeso Cerámico",
+        price: "$2.000",
+        category: "yeso",
+        desc: "Motivo Feliz Navidad · LILI HOME"
+      },
+      {
+        id: 19,
+        page: "Packs de Regalo",
+        img: "img/15A.jpeg",
+        name: "Pack de Regalo Vela de Soya",
+        price: "$12.000",
+        category: "packs",
+        desc: "Presentación de regalo · LILI HOME"
+      },
+      {
+        id: 20,
+        page: "Packs de Regalo",
+        img: "img/16A.jpeg",
+        name: "Pack de Regalo Vela de Soya",
+        price: "$13.000",
+        category: "packs",
+        desc: "Presentación de regalo · LILI HOME"
+      },
+      {
+        id: 21,
+        page: "Textiles y Hogar",
+        img: "img/fb.PNG",
+        name: "Bata Roja Martha Stewart",
+        price: "$20.000",
+        category: "hogar",
+        desc: "Talla M · LILI HOME"
+      },
+      {
+        id: 22,
+        page: "Textiles y Hogar",
+        img: "img/20A.jpeg",
+        name: "Manta Charter Club (1 unidad)",
+        price: "$15.000",
+        category: "hogar",
+        desc: "Suave, cómoda y mantiene el calor · Diseño navideño"
+      },
+      {
+        id: 23,
+        page: "Textiles y Hogar",
+        img: "img/21A.jpeg",
+        name: "Manta Charter Club (Oferta x2)",
+        price: "$25.000",
+        category: "hogar",
+        desc: "Llevando las dos mantas navideñas · LILI HOME"
+      }
+    ];
+
+    const grid = document.getElementById("catalogGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let activeCategory = "all";
+    let searchQuery = "";
+
+    function buildWaLink(item) {
+      const text = encodeURIComponent(
+        `Hola LILI HOME, quiero consultar por: ${item.name} (${item.price}) - ${item.page}`
+      );
+      return `https://wa.me/${+56977417348}?text=${text}`;
+    }
+
+    function renderProducts() {
+      const filtered = products.filter((item) => {
+        const matchesCat = activeCategory === "all" || item.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.price.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <p style="grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 24px;">
+            No encontramos productos con ese filtro.
+          </p>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const tieneImagen = Boolean(item.img && item.img.trim() !== "");
+
+          const visualBloque = tieneImagen
+            ? `<img
+                 src="${item.img}"
+                 alt="${item.name} - ${item.page}"
+                 class="card-img"
+                 loading="lazy"
+               />`
+            : `<div class="card-thumb">
+                 <span class="page-tag">${item.page}</span>
+                 <span class="thumb-note">Catálogo Navidad · LILI HOME</span>
+               </div>`;
+
+          return `
+            <article class="card">
+              ${visualBloque}
+              <div class="card-body">
+                <div>
+                  ${tieneImagen ? `<span class="page-tag">${item.page}</span>` : ""}
+                  <h3 class="card-title">${item.name}</h3>
+                  <p class="card-desc">${item.desc}</p>
+                  <div class="price-row">
+                    <span class="price">${item.price}</span>
+                  </div>
+                </div>
+                <a
+                  class="order-btn"
+                  href="${buildWaLink(item)}"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Pedir por WhatsApp
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
+
